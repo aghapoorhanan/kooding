@@ -16,20 +16,9 @@ concurrency:
 
 jobs:
   build:
-    permissions:
-      contents: write
-      pages: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Import the initial project source
-        if: ${{ hashFiles('kooding-source.zip') != '' }}
-        run: |
-          unzip -oq kooding-source.zip
-          git rm -- kooding-source.zip
-          git add -A
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import Kooding Studio source'
-          git push origin HEAD:main
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
