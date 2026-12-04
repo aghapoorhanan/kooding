@@ -83,3 +83,62 @@
   .project-cursor { display: none; }
 }
 
+
+/* Keep the sculpture in its original orientation, clear of right-to-left copy. */
+@media (min-width: 761px) {
+  [dir="rtl"] .hero-artwork { inset: 0 auto 0 0; width: 57%; }
+  [dir="rtl"] .hero-picture {
+    display: grid;
+    align-items: center;
+    justify-items: end;
+    overflow: clip;
+    direction: ltr;
+    mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+  }
+  [dir="rtl"] .hero-picture img {
+    width: 151%;
+    max-width: none;
+    height: auto;
+    mask-image: linear-gradient(0deg, transparent, #000 16%, #000 84%, transparent);
+  }
+  [dir="rtl"] .hero::after {
+    background: linear-gradient(270deg, #101b24 11%, #101b2499 35%, transparent 54%),
+      linear-gradient(0deg, #090e14ed, transparent 26%, transparent 83%, #0a1119a3);
+  }
+  [dir="rtl"] .hero-main { max-width: 48%; }
+  [dir="rtl"] .hero-title { font-size: clamp(2.65rem, 4.5vw, 6.5rem); }
+}
+
+@media (max-width: 760px), (max-width: 1050px) and (orientation: portrait) {
+  [dir="rtl"] .hero { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  [dir="rtl"] .hero-main { grid-row: 2; align-self: start; max-width: none; padding-block: .47rem 0; }
+  [dir="rtl"] .hero-title { font-size: clamp(2.25rem, 8.5vw, 4.2rem); }
+  [dir="rtl"] .hero-artwork {
+    position: relative;
+    grid-row: 3;
+    place-self: center;
+    inset: auto;
+    width: min(calc(100% + clamp(1.4rem, 7.2vw, 3.4rem)), 35rem);
+    aspect-ratio: 900 / 722;
+  }
+  [dir="rtl"] .hero-picture {
+    position: absolute;
+    display: grid;
+    align-items: center;
+    justify-items: end;
+    overflow: clip;
+    direction: ltr;
+    mask-image: linear-gradient(transparent, #000 9%, #000 77%, transparent);
+  }
+  [dir="rtl"] .hero-picture img { width: 100%; height: auto; mask-image: none; }
+  [dir="rtl"] .hero::after {
+    background: linear-gradient(0deg, #081018 0%, #0810189c 15%, transparent 37%),
+      linear-gradient(180deg, #0d171f 0%, transparent 46%);
+  }
+  [dir="rtl"] .hero-bottom { grid-row: 4; }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) and (orientation: portrait) {
+  [dir="rtl"] .hero-picture img { width: 151%; }
+  [dir="rtl"] .hero-picture { mask-image: radial-gradient(ellipse at 56% 55%, #000 56%, transparent 80%); }
+}
