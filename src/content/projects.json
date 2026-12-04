@@ -1,0 +1,30 @@
+[
+  {
+    "id": "dentora",
+    "title": "Dentora",
+    "url": "https://aghapoorhanan.github.io/dentora/#booking",
+    "description": "concept dental website",
+    "cover": "portfolio-covers/dentora.webp"
+  },
+  {
+    "id": "obsidian-key",
+    "title": "Obsidian Key",
+    "url": "https://aghapoorhanan.github.io/obsidian-key/",
+    "description": "interactive keyboard concept",
+    "cover": "portfolio-covers/obsidian-key.webp"
+  },
+  {
+    "id": "senso",
+    "title": "Senso",
+    "url": "https://aghapoorhanan.github.io/senso/",
+    "description": "restaurant portfolio demo",
+    "cover": "portfolio-covers/senso.webp"
+  },
+  {
+    "id": "arat-holding",
+    "title": "Arat Holding",
+    "url": "https://aratholding.com/",
+    "description": "automotive credit platform website",
+    "cover": "portfolio-covers/arat-holding.webp"
+  }
+]

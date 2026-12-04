@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+public/fonts/*.woff2
+src/app/local-fonts.generated.css
+licensed-fonts/*.woff2
