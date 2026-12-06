@@ -2,7 +2,7 @@ import type {ReactNode} from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {ArrowDown, ArrowUpRight, Braces, Code2, Handshake, Infinity as InfinityIcon, LayoutTemplate, Plus, ScanLine, ShoppingBag, Target, Wrench} from 'lucide-react';
-import {asset, copy, href, number, projects, services, type Locale} from '@/content/site';
+import {asset, copy, direction, href, number, projects, services, type Locale} from '@/content/site';
 import {Header} from './header';
 import {Portfolio} from './portfolio';
 import {Inquiry} from './inquiry';
@@ -14,13 +14,14 @@ export function ButtonLink({to, children, variant = 'primary', magnetic = false}
 
 export function Hero({locale}: {locale: Locale}) {
   const t = copy[locale];
+  const rtl = direction(locale) === 'rtl';
   const [first, joiner, accent, end, intro, primary, secondary] = t.hero;
   return <div className="hero-wrap">
     <section className="hero" aria-labelledby="main" data-hero>
       <div className="hero-artwork" aria-hidden="true" data-hero-depth>
-        <picture className="hero-picture" data-hero-art>
-          <source media="(max-width: 760px)" srcSet={asset('assets/hero-mobile.webp')}/>
-          <img src={asset('assets/hero-background.webp')} width={1672} height={941} alt="" fetchPriority="high"/>
+        <picture className="hero-picture" data-hero-art style={rtl ? {justifyItems:'start'} : undefined}>
+          <source media="(max-width: 760px)" srcSet={asset(rtl ? 'assets/hero-rtl-mobile.webp' : 'assets/hero-mobile.webp')}/>
+          <img src={asset(rtl ? 'assets/hero-rtl.webp' : 'assets/hero-background.webp')} width={1672} height={941} alt="" fetchPriority="high"/>
         </picture>
       </div>
       <Header locale={locale} page="" labels={t.nav} home/>
