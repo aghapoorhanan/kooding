@@ -101,7 +101,7 @@ function Content({locale, page}: {locale: Locale; page: string}) {
     case 'start-a-project': return <ProjectInquiry locale={locale} standalone/>;
     case 'contact': return <Contact locale={locale}/>;
     case 'privacy': return <Privacy locale={locale}/>;
-    case '': return <><Hero locale={locale}/><Work locale={locale}/><About locale={locale}/>
+    case '': return <><Hero locale={locale}/><BrandStrip locale={locale}/><Work locale={locale}/><About locale={locale}/>
       <Services locale={locale}/><Process locale={locale}/><Why locale={locale}/><ProjectInquiry locale={locale}/></>;
     default: return <CaseStudy locale={locale} page={page}/>;
   }
@@ -119,4 +119,74 @@ export function SitePage({locale, page}: {locale: Locale; page: string}) {
     <Footer locale={locale} page={page}/>
     {origin && !page && <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(structure).replace(/</g, '\\u003c')}}/>}
   </div>;
+}
+
+const brandStripLabels = {
+  fa: {title: 'برندها و پروژه‌های منتخب', concept: 'طرح مفهومی', pause: 'توقف حرکت'},
+  en: {title: 'Featured brands & projects', concept: 'Concept project', pause: 'Pause scrolling'},
+  tr: {title: 'Seçili markalar ve projeler', concept: 'Konsept proje', pause: 'Kaydırmayı duraklat'},
+  ar: {title: 'علامات ومشاريع مختارة', concept: 'مشروع تصوّري', pause: 'إيقاف التمرير مؤقتًا'},
+};
+
+const featuredBrands = [
+  {name: 'DENTORA', project: 'dentora', concept: true},
+  {name: 'OBSIDIAN KEY', project: 'obsidian-key', concept: true},
+  {name: 'SENSO', project: 'senso', concept: true},
+  {name: 'ARAT', project: 'arat-holding'},
+  {name: 'HANANAD'},
+] as const;
+
+const brandStripStyles = `
+  .brand-strip { background:var(--color-steel); color:var(--color-silver); border-block:1px solid #c65b3266; padding-block:1.15rem; }
+  .brand-strip__head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem 1rem; margin-block-end:.6rem; }
+  .brand-strip__head h2 { font-size:.875rem; font-weight:500; margin:0; }
+  .brand-strip__pause { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; font-size:.8rem; cursor:pointer; }
+  .brand-strip__pause input { accent-color:var(--color-amber); }
+  .brand-strip__viewport { container-type:inline-size; overflow-x:auto; }
+  .brand-strip__track { display:flex; width:max-content; }
+  .brand-strip__list { display:flex; margin:0; padding:0; list-style:none; }
+  .brand-strip__list li { min-width:max(16rem,20cqw); display:grid; border-inline-end:1px solid #b5bec437; }
+  .brand-strip__entry { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; min-height:64px; padding:.4rem 1rem; }
+  .brand-strip__entry bdi { font:500 clamp(1.05rem,2.1vw,1.65rem)/1.15 "Space Grotesk Variable",sans-serif; letter-spacing:.075em; white-space:nowrap; }
+  .brand-strip__entry small { font-size:.73rem; }
+  a.brand-strip__entry:hover, a.brand-strip__entry:focus-visible { color:var(--color-amber); }
+  a.brand-strip__entry:focus-visible { outline-offset:-4px; }
+  .brand-strip__copy, .brand-strip__pause { display:none; }
+  @media (min-width:1024px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .brand-strip__pause { display:inline-flex; }
+    .brand-strip__viewport { overflow:hidden; }
+    .brand-strip__list li { min-width:20cqw; }
+    .brand-strip__copy { display:flex; }
+    .brand-strip__track { animation:kooding-brand-strip 32s linear infinite; }
+    .brand-strip__viewport:hover .brand-strip__track, .brand-strip:has(input:checked) .brand-strip__track { animation-play-state:paused; }
+    .brand-strip__viewport:focus-within .brand-strip__track { animation:none; }
+  }
+  @keyframes kooding-brand-strip { to { transform:translateX(-50%); } }
+`;
+
+function BrandStrip({locale}: {locale: Locale}) {
+  const labels = brandStripLabels[locale];
+  const renderNames = (duplicate: boolean) => featuredBrands.map(brand => {
+    const url = 'project' in brand ? projects.find(project => project.id === brand.project)?.url : undefined;
+    const name = <><bdi lang="en" dir="ltr">{brand.name}</bdi>{'concept' in brand && <small lang={locale}>{labels.concept}</small>}</>;
+    return <li key={brand.name}>{url ? (
+      <a className="brand-strip__entry" href={url} tabIndex={duplicate ? -1 : undefined}>{name}</a>
+    ) : <span className="brand-strip__entry">{name}</span>}</li>;
+  });
+
+  return <section className="brand-strip" aria-labelledby="brand-strip-title">
+    <style>{brandStripStyles}</style>
+    <div className="section-inner">
+      <div className="brand-strip__head">
+        <h2 id="brand-strip-title">{labels.title}</h2>
+        <label className="brand-strip__pause"><input type="checkbox"/>{labels.pause}</label>
+      </div>
+      <div className="brand-strip__viewport" dir="ltr">
+        <div className="brand-strip__track">
+          <ul className="brand-strip__list">{renderNames(false)}</ul>
+          <ul className="brand-strip__list brand-strip__copy" aria-hidden="true">{renderNames(true)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>;
 }
