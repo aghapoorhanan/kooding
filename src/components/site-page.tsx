@@ -152,14 +152,21 @@ const brandStripStyles = `
   a.brand-strip__entry:hover, a.brand-strip__entry:focus-visible { color:var(--color-amber); }
   a.brand-strip__entry:focus-visible { outline-offset:-4px; }
   .brand-strip__copy, .brand-strip__pause { display:none; }
-  @media (min-width:1024px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  @media (prefers-reduced-motion:no-preference) {
     .brand-strip__pause { display:inline-flex; }
     .brand-strip__viewport { overflow:hidden; }
-    .brand-strip__list li { min-width:20cqw; }
+    .brand-strip__list li { min-width:max(9.5rem,20cqw); }
     .brand-strip__copy { display:flex; }
     .brand-strip__track { animation:kooding-brand-strip 32s linear infinite; }
-    .brand-strip__viewport:hover .brand-strip__track, .brand-strip:has(input:checked) .brand-strip__track { animation-play-state:paused; }
-    .brand-strip__viewport:focus-within .brand-strip__track { animation:none; }
+    .brand-strip:has(.brand-strip__pause input:checked) .brand-strip__track { animation-play-state:paused; }
+    .brand-strip__viewport:has(:focus-visible) { overflow-x:auto; }
+    .brand-strip__viewport:has(:focus-visible) .brand-strip__track { animation:none; }
+  }
+  @media (max-width:767px) and (prefers-reduced-motion:no-preference) {
+    .brand-strip__track { animation-duration:22s; }
+  }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .brand-strip__viewport:hover .brand-strip__track { animation-play-state:paused; }
   }
   @keyframes kooding-brand-strip { to { transform:translateX(-50%); } }
 `;
