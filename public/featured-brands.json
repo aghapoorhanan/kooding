@@ -1,0 +1,27 @@
+[
+  {
+    "name": "DENTORA",
+    "url": "https://aghapoorhanan.github.io/dentora/#booking",
+    "concept": true
+  },
+  {
+    "name": "OBSIDIAN KEY",
+    "url": "https://aghapoorhanan.github.io/obsidian-key/",
+    "concept": true
+  },
+  {
+    "name": "SENSO",
+    "url": "https://aghapoorhanan.github.io/senso/",
+    "concept": true
+  },
+  {
+    "name": "ARAT",
+    "url": "https://aratholding.com/",
+    "concept": false
+  },
+  {
+    "name": "HANANAD",
+    "url": "",
+    "concept": false
+  }
+]
