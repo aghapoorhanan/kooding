@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract the Journal source into the build workspace
         if: ${{ hashFiles('journal-source.zip') != '' }}
-        run: unzip -oq journal-source.zip
+        run: unzip -oq journal-source.zip -x src/components/site-page.tsx
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
