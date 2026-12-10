@@ -5,61 +5,19 @@ import {absolute, asset, copy, href, navLabel, origin, projects, services, type 
 import {Header, Languages} from './header';
 import {PageMotion} from './interaction';
 import {About, ButtonLink, Hero, Process, ProjectInquiry, Services, Why, Work} from './sections';
+import {Journal, LatestJournal} from './journal';
+import {articles} from '@/content/journal-articles';
+import {journalLabels} from '@/content/journal-routes';
 
 const navPages = ['work', 'services', 'about', 'start-a-project', 'contact', 'privacy'];
 
 function Breadcrumb({locale, page}: {locale: Locale; page: string}) {
   const t = copy[locale];
   const project = projects.find(item => page === 'work/' + item.id);
+  const article = page.startsWith('journal/') ? articles(locale).find(item => item.path === page) : undefined;
   const items = [{name: t.ui[7], to: ''}, ...(project ? [{name: t.nav[0], to: 'work'}] : []),
-    {name: project?.title || t.nav[navLabel(page)], to: page}];
-  const schema = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((item, index) => ({
-    '@type': 'ListItem', position: index + 1, name: item.name, item: absolute(locale, item.to),
-  }))};
-  return <nav className="breadcrumb" aria-label={t.ui[7]}>
-    <ol>{items.map((item, index) => <li key={item.to}>{index === items.length - 1
-      ? <span aria-current="page">{item.name}</span> : <Link prefetch={false} href={href(locale, item.to)}>{item.name}</Link>}</li>)}</ol>
-    {origin && <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(schema).replace(/</g, '\\u003c')}}/>}
-  </nav>;
-}
-
-function Footer({locale, page}: {locale: Locale; page: string}) {
-  const t = copy[locale];
-  const year = new Intl.NumberFormat(locale, {useGrouping: false}).format(new Date().getUTCFullYear());
-  return <footer className="footer">
-    <div className="section-inner">
-      <div className="footer-grid">
-        <div className="footer-origin"><p className="eyebrow"><i/>{t.ui[5]}</p><Link prefetch={false} className="footer-cta" href={href(locale, 'start-a-project')}>{t.nav[3]} <ArrowUpRight size={24}/></Link></div>
-        <nav className="footer-nav" aria-label="Kooding">{navPages.slice(0, 5).map((slug, index) => <Link prefetch={false} key={slug} href={href(locale, slug)}>{t.nav[index]}</Link>)}</nav>
-        <nav className="footer-nav" aria-label={t.nav[1]}>{services.map((service, index) => <Link prefetch={false} key={service} href={href(locale, 'services') + '#' + service}>{t.serviceItems[index][0]}</Link>)}</nav>
-        <div className="footer-controls"><Languages locale={locale} page={page}/><Link prefetch={false} href="#top" className="top-link" aria-label={t.ui[4]}><ArrowUp size={21}/></Link></div>
-      </div>
-      <Link prefetch={false} href={href(locale)} className="footer-wordmark" aria-label="Kooding">
-        {/* eslint-disable-next-line @next/next/no-img-element -- All source widths are generated locally for static hosting. */}
-        <img src={asset('assets/logo-transparent.png')} width={1748} height={451} sizes="90vw" loading="lazy" decoding="async" alt="Kooding"
-          srcSet={asset('assets/logo-transparent-340.webp') + ' 340w, ' + asset('assets/logo-transparent-760.webp') + ' 760w, ' + asset('assets/logo-transparent.png') + ' 1748w'}/>
-      </Link>
-      <div className="footer-base"><small>© {year} <bdi>Kooding.</bdi> {t.ui[6]}</small><Link prefetch={false} href={href(locale, 'privacy')}>{t.nav[5]}</Link></div>
-    </div>
-  </footer>;
-}
-
-function CaseStudy({locale, page}: {locale: Locale; page: string}) {
-  const t = copy[locale];
-  const index = projects.findIndex(project => page === 'work/' + project.id);
-  const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
-  const [category, status, overview, objectives, features, alt] = t.projects[index];
-  return <article className="case-study light">
-    <div className="section-inner">
-      <div className="case-intro">
-        <p className="eyebrow"><i/>{status}</p>
-        <h1 className="display" lang="en" dir="ltr" id="main" tabIndex={-1}>{project.title}</h1>
-        <p className="intro">{category}</p>
-        <a className="button button-outline" href={project.url} target="_blank" rel="noopener noreferrer">{t.work[8]} <ArrowUpRight size={17}/></a>
-      </div>
-      <figure className="case-cover">
-        <div className={"case-cover-visual" + (project.id === 'senso' ? " case-cover-full" : "")}>
+    ...(article ? [{name:journalLabels[locale].nav,to:'journal'}] : []),
+    {name: article?.title || project?.title || (page==='journal' ? journalLabels[locale].nav : t.nav[navLabel(page)]), to: page}];
           <Image src={asset(project.cover)} width={1448} height={1086} sizes="(max-width: 760px) 100vw, 90vw" alt={alt} loading="eager"/>
         </div>
         <figcaption>{t.work[7]}</figcaption>
@@ -94,6 +52,7 @@ function Privacy({locale}: {locale: Locale}) {
 }
 
 function Content({locale, page}: {locale: Locale; page: string}) {
+  if (page === 'journal' || page.startsWith('journal/')) return <Journal locale={locale} page={page}/>;
   switch (page) {
     case 'work': return <Work locale={locale} standalone/>;
     case 'services': return <><Services locale={locale} standalone/><Process locale={locale}/></>;
@@ -102,7 +61,7 @@ function Content({locale, page}: {locale: Locale; page: string}) {
     case 'contact': return <Contact locale={locale}/>;
     case 'privacy': return <Privacy locale={locale}/>;
     case '': return <><Hero locale={locale}/><BrandStrip locale={locale}/><Work locale={locale}/><About locale={locale}/>
-      <Services locale={locale}/><Process locale={locale}/><Why locale={locale}/><ProjectInquiry locale={locale}/></>;
+      <Services locale={locale}/><Process locale={locale}/><Why locale={locale}/><LatestJournal locale={locale}/><ProjectInquiry locale={locale}/></>;
     default: return <CaseStudy locale={locale} page={page}/>;
   }
 }
