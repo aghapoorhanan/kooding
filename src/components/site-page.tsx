@@ -8,6 +8,7 @@ import {About, ButtonLink, Hero, Process, ProjectInquiry, Services, Why, Work} f
 import {Journal, LatestJournal} from './journal';
 import {articles} from '@/content/journal-articles';
 import {journalLabels} from '@/content/journal-routes';
+import featuredBrands from '../../public/featured-brands.json';
 
 const navPages = ['work', 'services', 'about', 'start-a-project', 'contact', 'privacy'];
 
@@ -134,14 +135,6 @@ const brandStripLabels = {
   ar: {title: 'علامات ومشاريع مختارة', concept: 'مشروع تصوّري', pause: 'إيقاف التمرير مؤقتًا'},
 };
 
-const featuredBrands = [
-  {name: 'DENTORA', project: 'dentora', concept: true},
-  {name: 'OBSIDIAN KEY', project: 'obsidian-key', concept: true},
-  {name: 'SENSO', project: 'senso', concept: true},
-  {name: 'ARAT', project: 'arat-holding'},
-  {name: 'HANANAD'},
-] as const;
-
 const brandStripStyles = `
   .brand-strip { background:var(--color-steel); color:var(--color-silver); border-block:1px solid #c65b3266; padding-block:1.15rem; }
   .brand-strip__head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem 1rem; margin-block-end:.6rem; }
@@ -180,8 +173,8 @@ const brandStripStyles = `
 function BrandStrip({locale}: {locale: Locale}) {
   const labels = brandStripLabels[locale];
   const renderNames = (duplicate: boolean) => featuredBrands.map(brand => {
-    const url = 'project' in brand ? projects.find(project => project.id === brand.project)?.url : undefined;
-    const name = <><bdi lang="en" dir="ltr">{brand.name}</bdi>{'concept' in brand && <small lang={locale}>{labels.concept}</small>}</>;
+    const url = brand.url.startsWith('https://') ? brand.url : undefined;
+    const name = <><bdi dir="auto">{brand.name}</bdi>{brand.concept && <small lang={locale}>{labels.concept}</small>}</>;
     return <li key={brand.name}>{url ? (
       <a className="brand-strip__entry" href={url} tabIndex={duplicate ? -1 : undefined}>{name}</a>
     ) : <span className="brand-strip__entry">{name}</span>}</li>;
